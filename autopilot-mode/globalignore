@@ -1,0 +1,35 @@
+# Global ignore – same patterns as .gitignore. Use with: git config core.excludesFile globalignore
+# Or keep as reference for what should not be committed or indexed.
+
+# Dependencies
+node_modules/
+
+# Build / runtime
+dist/
+.next/
+.wrangler/
+*.tsbuildinfo
+
+# Env – secrets and example env
+.env
+.env.local
+.env.*.local
+.env.example
+env.example
+**/.env.example
+.dev.vars
+
+# Cursor
+.cursor
+.cursor/
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Debug
+npm-debug.log*
+pnpm-debug.log*

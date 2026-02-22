@@ -1,0 +1,20 @@
+# Copy to .dev.vars and fill with real values (same as services/api/.env for Supabase).
+# Wrangler loads .dev.vars in local dev so the worker gets SUPABASE_URL etc.
+# Do not commit .dev.vars.
+
+# Must be from the SAME project. Get both from: Supabase Dashboard → your project → Settings → API
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-secret
+
+# Slack draft AI – worker uses first available (avoids Gemini 429 quota):
+# 1) OpenRouter (free models) – https://openrouter.ai/keys
+OPENROUTER_API_KEY=
+
+# 2) Groq (free tier) – https://console.groq.com/keys
+# GROQ_API_KEY=gsk_
+
+# 3) Google Gemini (free tier, can hit 429)
+# GOOGLE_GEMINI_API_KEY=
+
+# 4) OpenAI (paid)
+# OPENAI_API_KEY=sk-

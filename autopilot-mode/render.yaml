@@ -1,0 +1,16 @@
+# Render Blueprint – deploy from repo root or set Root Directory to autopilot-mode.
+# Set env vars in Render Dashboard (Environment) or via sync from .env.example; never commit secrets.
+# See docs/DEPLOY.md for required variables.
+
+services:
+  - type: web
+    name: autopilot-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: .
+    buildCommand: pnpm install && pnpm build
+    startCommand: node services/api/dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production

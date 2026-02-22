@@ -1,0 +1,9 @@
+name = "autopilot-mode-workers"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Set via: pnpm wrangler secret put SUPABASE_URL
+#           pnpm wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#           pnpm wrangler secret put OPENAI_API_KEY
+# [vars]
+# SUPABASE_URL = "https://xxx.supabase.co"

@@ -1,0 +1,9 @@
+{
+  "name": "My SaaS",
+  "tagline": "Ship faster with less code.",
+  "problem": "Teams waste time on boilerplate and infra.",
+  "audience": "Startup engineers and indie hackers.",
+  "features": ["One-click deploy", "Templates", "Analytics", "Slack alerts"],
+  "pricing_tier": "Free + Pro $19/mo",
+  "launch_copy": "We're live. Get early access and shape the product."
+}

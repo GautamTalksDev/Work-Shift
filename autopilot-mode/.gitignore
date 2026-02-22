@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build / runtime
+dist/
+.next/
+.wrangler/
+*.tsbuildinfo
+
+# Env – secrets and example env (do not commit)
+.env
+.env.local
+.env.*.local
+.env.example
+env.example
+**/.env.example
+.dev.vars
+
+# Cursor (local/editor state)
+.cursor
+.cursor/
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Debug
+npm-debug.log*
+pnpm-debug.log*
+
+# Env files
+**/.dev.vars
+**/.env
+**/.env.*

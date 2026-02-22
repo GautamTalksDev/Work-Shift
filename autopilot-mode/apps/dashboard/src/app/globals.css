@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 187 85% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 160 84% 39%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 35% 11%;
+    --card-foreground: 210 40% 98%;
+    --primary: 160 84% 45%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 14%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 187 85% 48%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 18%;
+    --input: 217.2 32.6% 18%;
+    --ring: 160 84% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Design system: spacing scale 4, 8, 16, 24 (Tailwind 1=4px). Use space-y-8 between sections, p-6 page padding, gap-4 in cards. */
+@layer utilities {
+  @keyframes slide-in-from-top {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-slide-in {
+    animation: slide-in-from-top 0.3s ease-out;
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  .animate-pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  /* Subtle grid background for mission-control feel */
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.15) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  /* Very subtle brand gradient overlay (emerald/cyan) */
+  .bg-brand-gradient {
+    background-image: linear-gradient(
+      135deg,
+      hsl(160 84% 39% / 0.03) 0%,
+      transparent 40%,
+      transparent 60%,
+      hsl(187 85% 43% / 0.03) 100%
+    );
+  }
+  .dark .bg-brand-gradient {
+    background-image: linear-gradient(
+      135deg,
+      hsl(160 84% 45% / 0.06) 0%,
+      transparent 40%,
+      transparent 60%,
+      hsl(187 85% 48% / 0.05) 100%
+    );
+  }
+  .card-glow-cyan {
+    box-shadow: 0 0 0 1px hsl(187 85% 43% / 0.2);
+  }
+  .card-glow-amber {
+    box-shadow: 0 0 0 1px hsl(38 92% 50% / 0.2);
+  }
+  .card-glow-emerald {
+    box-shadow: 0 0 0 1px hsl(160 84% 39% / 0.2);
+  }
+  /* Boot screen animations */
+  @keyframes boot-progress {
+    from {
+      width: 0%;
+    }
+    to {
+      width: var(--boot-progress, 100%);
+    }
+  }
+  @keyframes boot-log-line {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes boot-glow-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 12px hsl(160 84% 39% / 0.4);
+    }
+    50% {
+      opacity: 0.85;
+      box-shadow: 0 0 20px hsl(160 84% 39% / 0.6);
+    }
+  }
+  .animate-boot-progress {
+    animation: boot-progress 2s ease-out forwards;
+  }
+  .animate-boot-log-line {
+    animation: boot-log-line 0.35s ease-out forwards;
+  }
+  .animate-boot-glow {
+    animation: boot-glow-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Respect prefers-reduced-motion: tone down non-essential animations */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slide-in,
+    .animate-boot-log-line {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .animate-pulse-dot,
+    .animate-boot-glow,
+    .animate-pulse,
+    .animate-boot-progress {
+      animation: none;
+    }
+  }
+}
