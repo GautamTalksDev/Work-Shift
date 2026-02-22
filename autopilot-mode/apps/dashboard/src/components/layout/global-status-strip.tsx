@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Radio, Loader2, Wifi, WifiOff, Database, Copy, Check, CheckSquare } from "lucide-react";
+import { Radio, Loader2, Wifi, WifiOff, Copy, Check, CheckSquare } from "lucide-react";
 import { useDashboardStatus } from "@/hooks/use-dashboard-status";
 import { useDemoMode } from "@/providers/demo-mode-provider";
 import { useAuth } from "@/providers/auth-provider";
@@ -10,20 +10,8 @@ import { usePendingApprovalsCount } from "@/hooks/use-pending-approvals-count";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-/** Hostname of the Supabase project (e.g. abc123.supabase.co) for matching with Table Editor. */
-function getSupabaseProjectHint(): string | null {
-  const url = process.env["NEXT_PUBLIC_SUPABASE_URL"];
-  if (!url) return null;
-  try {
-    const u = new URL(url);
-    return u.hostname;
-  } catch {
-    return null;
-  }
-}
-
 /**
- * Minimal global status strip: Live / Reconnecting / Demo mode / API / Supabase project.
+ * Minimal global status strip: Live / Reconnecting / Demo mode / API.
  * Visible at top of main content on every dashboard page.
  */
 export function GlobalStatusStrip() {
@@ -34,11 +22,10 @@ export function GlobalStatusStrip() {
     session?.id ?? null,
     authSession?.access_token ?? null
   );
-  const projectHint = getSupabaseProjectHint();
   const [copied, setCopied] = useState<"id" | "make" | null>(null);
 
   const showRealtime = session != null;
-  const showStrip = demoMode || showRealtime || apiReachable !== null || projectHint || session != null || pendingCount > 0;
+  const showStrip = demoMode || showRealtime || apiReachable !== null || session != null || pendingCount > 0;
   if (!showStrip) return null;
 
   const copySessionId = async () => {
@@ -154,15 +141,6 @@ export function GlobalStatusStrip() {
               API unreachable
             </>
           )}
-        </span>
-      )}
-      {projectHint && (
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-muted-foreground bg-muted/50"
-          title="Supabase project this dashboard uses. Open this exact project in supabase.com/dashboard to see autopilot_sessions."
-        >
-          <Database className="h-3 w-3 shrink-0" aria-hidden />
-          {projectHint}
         </span>
       )}
     </div>

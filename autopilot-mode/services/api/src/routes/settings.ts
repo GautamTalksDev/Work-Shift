@@ -110,13 +110,13 @@ export async function settingsRoutes(app: FastifyInstance): Promise<void> {
           });
         }
         const now = new Date().toISOString();
-        const payload: SlackWorkspaceTokenInsert = {
+        const payload = {
           user_id: userId,
           workspace_id: WORKSPACE_TEST,
           encrypted_bot_token: encrypted,
           updated_at: now,
           display_name: resolvedDisplayName,
-        };
+        } as SlackWorkspaceTokenInsert;
         const { error: upsertErr } = await client
           .from("slack_workspace_tokens")
           .upsert(payload as never, { onConflict: "user_id,workspace_id" });

@@ -68,7 +68,7 @@ export async function slackOAuthRoutes(app: FastifyInstance): Promise<void> {
       url.searchParams.set("scope", SCOPES);
       url.searchParams.set("redirect_uri", redirectUri);
       url.searchParams.set("state", state);
-      return reply.redirect(302, url.toString());
+      return reply.redirect(url.toString(), 302);
     }
   );
 
@@ -87,10 +87,10 @@ export async function slackOAuthRoutes(app: FastifyInstance): Promise<void> {
       const { code, state, error } = request.query;
       const dashboardOrigin = process.env["DASHBOARD_ORIGIN"] ?? "http://localhost:3000";
       if (error) {
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=denied`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=denied`, 302);
       }
       if (!code || !state) {
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=missing`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=missing`, 302);
       }
       let userId: string;
       try {
@@ -98,11 +98,11 @@ export async function slackOAuthRoutes(app: FastifyInstance): Promise<void> {
         if (!decoded.userId) throw new Error("Invalid state");
         userId = decoded.userId;
       } catch {
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=invalid`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=invalid`, 302);
       }
       const clientSecret = config.slackClientSecret;
       if (!clientSecret) {
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=config`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=config`, 302);
       }
       const redirectUri = getRedirectUri(request);
       const tokenRes = await fetch(SLACK_TOKEN_URL, {
@@ -118,17 +118,17 @@ export async function slackOAuthRoutes(app: FastifyInstance): Promise<void> {
       const tokenData = (await tokenRes.json()) as { ok?: boolean; access_token?: string; team?: { id?: string }; error?: string };
       if (!tokenData.ok || !tokenData.access_token) {
         request.log.warn({ err: tokenData.error }, "Slack OAuth token exchange failed");
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=exchange`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=exchange`, 302);
       }
       const encryptionKey = config.encryptionKey;
       if (!encryptionKey) {
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=encrypt`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=encrypt`, 302);
       }
       let encrypted: string;
       try {
         encrypted = encrypt(tokenData.access_token, encryptionKey);
       } catch {
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=encrypt`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=encrypt`, 302);
       }
       const workspaceId = (tokenData.team?.id as string) ?? "default";
       const client = getServiceClient();
@@ -145,9 +145,9 @@ export async function slackOAuthRoutes(app: FastifyInstance): Promise<void> {
         );
       if (upsertErr) {
         request.log.error({ err: upsertErr }, "Failed to save Slack token");
-        return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=save`);
+        return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=save`, 302);
       }
-      return reply.redirect(302, `${dashboardOrigin}/settings?slack_oauth=success`);
+      return reply.redirect(`${dashboardOrigin}/settings?slack_oauth=success`, 302);
     }
   );
 }

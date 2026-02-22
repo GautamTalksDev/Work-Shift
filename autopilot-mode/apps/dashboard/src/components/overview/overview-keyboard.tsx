@@ -14,7 +14,8 @@ export function OverviewKeyboardShortcut() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const key = e.key.toLowerCase();
+      const key = e.key?.toLowerCase?.();
+      if (key == null || key === "") return;
       const now = Date.now();
       if (key === "g") {
         lastKeyRef.current = "g";

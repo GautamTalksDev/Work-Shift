@@ -4,7 +4,16 @@
  */
 
 import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
-import type { Database, SessionMemberInsert, SupabaseClient } from "@autopilot-mode/database";
+import type { Database, SupabaseClient } from "@autopilot-mode/database";
+
+/** Session member row for insert (matches session_members table). */
+interface SessionMemberInsert {
+  session_id: string;
+  user_id: string;
+  role?: string;
+  invited_by?: string | null;
+  created_at?: string;
+}
 import { authRequireUser } from "../lib/auth.js";
 import { getServiceClient } from "../lib/supabase.js";
 

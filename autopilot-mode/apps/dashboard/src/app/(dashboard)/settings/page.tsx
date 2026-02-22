@@ -176,7 +176,7 @@ export default function SettingsPage() {
         workspace_id: "test",
       };
       if (botToken.trim()) body.bot_token = botToken.trim();
-      body.display_name = slackDisplayName.trim() || null;
+      body.display_name = slackDisplayName.trim() || undefined;
       const res = await fetch(`${API_URL.replace(/\/$/, "")}/v1/settings/slack`, {
         method: "POST",
         headers: {
